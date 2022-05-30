@@ -13,7 +13,7 @@ The framework is flexible and can be customized. Functionality and scope can be 
 //Options
 #define WIN32_LEAN_AND_MEAN
 #define WIN_SOCK
-#define ...
+...
 
 //Always last
 #include <WSTR.h> 
