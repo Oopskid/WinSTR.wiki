@@ -3,10 +3,23 @@
 ## Preprocessor
 
 ### Overview
-Reference the core framework via `#include "WSTR.h"`
+Reference the core framework via `#include <WSTR.h>`
 
 The framework is flexible and can be customized. Functionality and scope can be adapted through preprocessor defines. All options should be set _before_ including the core framework header.
 
+```
+//Example framework import
+
+//Options
+#define WIN32_LEAN_AND_MEAN
+#define WIN_SOCK
+
+//Always last
+#include <WSTR.h> 
+
+//WinSTR core namespace
+using namespace WSTR;
+```
 ### Options
 
 * Import of the base windows API is automatic
