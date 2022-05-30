@@ -16,4 +16,4 @@ The framework is flexible and can be customized. Functionality and scope can be 
   * Note that winsock is _officially_ deprecated
 * Define `WIN_GDI` to use the GDI graphics library
   * Instead define `GDI_PLUS` for the expanded GDI+ version
-  * GDI still has to be activated before first use
+    * GDI+ still has to be activated before first use with `GdiplusStartup(...)`
