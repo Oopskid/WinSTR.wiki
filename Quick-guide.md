@@ -5,7 +5,7 @@
 ### Overview
 Reference the core framework via `#include <WSTR.h>`
 
-The framework is flexible and can be customized. Functionality and scope can be adapted through preprocessor defines. All options should be set _before_ including the core framework header.
+The framework is flexible and can be customized. Functionality and scope can be adapted through preprocessor defines. All options should be set _before_ including the core framework header. While separate components of the framework can be enabled from independent sources, only the top-most options will be considered for each component i.e. options can be set for the entire source at the highest level.
 
 ```
 //Example framework import
