@@ -1,6 +1,8 @@
-# VKeys input manager
+# Virtual keys input manager
 
 **Reference:** `#include "VKeys.h"`
+
+**Namespace:** WSTR::VKeys
 
 ## Overview
 
@@ -40,3 +42,36 @@ Returns if a virtual key was just pressed this cycle. Expendable - can be querie
 `VKeys::clearPresses();`
 
 Signals the end of an application cycle. Cleans up all disposable events. `O(n)` complexity in key events at worst.
+
+# Mouse pointer input manager
+
+**Reference:** `#include "MousePointer.h"`
+
+**Namespace:** WSTR::MousePointer
+
+## Overview
+
+A generic interface to a pointer device e.g. mouse driver.
+
+Typical pipeline:
+* Register caught movement and button events
+* Query events in the application
+* Clear disposable events at the end of the application loop
+
+## Registration
+
+`MousePointer::onMouseMove(short localX, short localY);`
+
+Register a new local location of the pointer. Continuous calls are properly collected. `O(1)` complexity.
+
+## Query
+
+`bool MousePointer::isMoved();` 
+
+Returns if the pointer was moved from last cycle. Expendable - can be queried many times. `O(1)` complexity.
+
+## Cleanup
+
+`MousePointer::clearEvents();`
+
+Signals the end of an application cycle. Cleans up all disposable events. `O(1)` complexity.
