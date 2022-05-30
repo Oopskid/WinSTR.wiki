@@ -70,8 +70,26 @@ Register a new local location of the pointer. Continuous calls are properly coll
 
 Returns if the pointer was moved from last cycle. Expendable - can be queried many times. `O(1)` complexity.
 
+`short MousePointer::getX();` `short MousePointer::getY();` 
+
+Returns the local pointer coordinate. Expendable - can be queried many times. `O(1)` complexity.
+
+`short MousePointer::getDX();` `short MousePointer::getDY();` 
+
+Returns the local pointer coordinate difference during this cycle. Expendable - can be queried many times. `O(1)` complexity.
+
 ## Cleanup
 
 `MousePointer::clearEvents();`
 
 Signals the end of an application cycle. Cleans up all disposable events. `O(1)` complexity.
+
+## Manipulation
+
+`MousePointer::setGlobalOffset(short offsetX, short offsetY);`
+
+Sets the offset from pointer local space to global space. Does not leave an event trace. `O(1)` complexity.
+
+`MousePointer::setMousePosition(short localX, short localY);`
+
+Teleports the pointer to a position in its local space. Does not leave an event trace. Makes a system call. `O(1)` complexity.
